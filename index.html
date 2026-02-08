@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Activity Planner - Engaging Activities for Children</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🎨 Kids Activity Planner</h1>
+                <p class="subtitle">Discover engaging age-appropriate activities for your children</p>
+            </div>
+        </header>
+
+        <div class="card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2>Child Information</h2>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="childAge">Child's Age</label>
+                    <input type="number" id="childAge" placeholder="5" min="1" max="18">
+                </div>
+                <div class="form-group">
+                    <label for="activityDuration">Activity Duration</label>
+                    <select id="activityDuration">
+                        <option value="15-30">15-30 minutes</option>
+                        <option value="30-60">30-60 minutes</option>
+                        <option value="1-2">1-2 hours</option>
+                        <option value="2+">2+ hours</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="activityLocation">Location</label>
+                    <select id="activityLocation">
+                        <option value="indoor">Indoor</option>
+                        <option value="outdoor">Outdoor</option>
+                        <option value="both">Both</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="numberOfKids">Number of Children</label>
+                    <input type="number" id="numberOfKids" placeholder="1" min="1" max="10">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2>Activity Categories</h2>
+            </div>
+            <div class="categories-grid" id="activityCategoriesGrid">
+                <!-- Categories will be dynamically inserted -->
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2>Additional Preferences</h2>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="energyLevel">Energy Level</label>
+                    <select id="energyLevel">
+                        <option value="low">Low (Quiet Activities)</option>
+                        <option value="medium">Medium (Moderate Activity)</option>
+                        <option value="high">High (Very Active)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="messLevel">Messiness Tolerance</label>
+                    <select id="messLevel">
+                        <option value="clean">Clean (No Mess)</option>
+                        <option value="some">Some Mess OK</option>
+                        <option value="messy">Messy is Fine</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="budget">Budget ($)</label>
+                    <input type="number" id="budget" placeholder="20" min="0" step="5">
+                </div>
+                <div class="form-group">
+                    <label for="learningGoal">Learning Goal</label>
+                    <select id="learningGoal">
+                        <option value="">Just for Fun</option>
+                        <option value="motor-skills">Motor Skills</option>
+                        <option value="creativity">Creativity</option>
+                        <option value="problem-solving">Problem Solving</option>
+                        <option value="social-skills">Social Skills</option>
+                        <option value="academic">Academic Skills</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <button class="calculate-btn" id="kidsActivityBtn">
+                <span>🎨</span>
+                Find Activities
+            </button>
+        </div>
+
+        <div class="results-section hidden" id="kidsActivityResults">
+            <div class="card">
+                <h2>Recommended Activities</h2>
+                <div id="activitiesContent"></div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn-primary" onclick="window.print()">📄 Print Activities</button>
+                <button class="btn-secondary" id="kidsActivityResetBtn">🔄 Find More Activities</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2024 Kids Activity Planner. Making parenting fun, one activity at a time.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
